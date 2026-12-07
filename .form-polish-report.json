@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "Umwelt-Newsletter": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten einer Newsletter-Anmeldung ohne numerische Felder, daher keine Formeln und keine Standardwerte (Einwilligung muss bewusst gegeben werden)."
+    },
+    "Lärm- und Geruchsmeldung": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "zeitpunkt"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur eine Meldung ohne numerische Berechnungskette ist; nur der Zeitpunkt erhält den Standardwert jetzt."
+    }
+  }
+}

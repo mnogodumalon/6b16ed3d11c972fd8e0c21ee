@@ -1,0 +1,24 @@
+{
+  "pages": {
+    "en": {
+      "Art": "Type",
+      "Eine Meldung ohne Lärmquelle bzw. Geruchsart: {0} vom {1} Uhr.": "One report without noise source or odor type: {0} from {1}.",
+      "Ergänzen": "Complete",
+      "Geruch": "Odor",
+      "Keine Meldungen in den letzten 30 Tagen.": "No reports in the last 30 days.",
+      "Lärm": "Noise",
+      "Meldung erfassen": "Create report",
+      "Meldungen je Art": "Reports by type",
+      "Neueste Meldungen": "Latest reports",
+      "Newsletter-Anmeldungen": "Newsletter sign-ups",
+      "Noch keine Meldung in den letzten 30 Tagen.": "No reports in the last 30 days yet.",
+      "Quelle/Geruchsart fehlt": "Source/odor type missing",
+      "Starke Meldungen (4–5)": "Severe reports (4–5)",
+      "Stärke": "Severity",
+      "Zuletzt gemeldet: {0} um {1} Uhr.": "Last reported: {0} at {1}.",
+      "{0} ohne Lärmquelle bzw. Geruchsart — zuerst: {1} Uhr.": "{0} without noise source or odor type — earliest: {1}.",
+      "{0} — Angaben zur Quelle fehlen.": "{0} — Source details missing."
+    }
+  },
+  "v": 1
+}

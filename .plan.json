@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Bürger melden dem Umweltamt Lärm- oder Geruchsbelästigung aus dem Industriegebiet über eine öffentliche, barrierefreie Seite in drei Schritten: Was (Art, Zeitpunkt, Stärke 1 bis 5 als Optionsfelder nebeneinander, Lärmquelle bei Lärm bzw. Geruchsart bei Geruch als Pflicht, Beschreibung), Wo (Ort auf der Karte), Wer (Name und E-Mail freiwillig). Wer möchte, trägt sich im selben Formular in den Umwelt-Newsletter ein, der eine eigene Liste ist. Öffentlich gibt es eine Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen. Im Amt zeigt der Überblick die Karte auf einem großen Bildschirm.",
+    "outside_users": [
+      {
+        "who": "Bürger",
+        "does": "melden Lärm oder Geruch in drei Schritten, tragen sich optional in den Newsletter ein und sehen die öffentliche Karte der letzten 30 Tage"
+      }
+    ],
+    "roles": [
+      "Sachbearbeiter im Umweltamt",
+      "Bürger (ohne Login)"
+    ],
+    "main_tasks": [
+      "Meldungen zu Lärm und Gerüchen online entgegennehmen",
+      "Meldungen mit den Messstationen abgleichen",
+      "Newsletter-Anmeldungen verwalten",
+      "Karte der aktuellen Meldungen im Amt anzeigen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Sachbearbeiter im Umweltamt",
+        "role": "datenverarbeitung",
+        "apps": [
+          "laerm_und_geruchsmeldung",
+          "umwelt_newsletter"
+        ]
+      },
+      {
+        "persona": "Leitung Umweltamt",
+        "role": "administrator",
+        "apps": [
+          "laerm_und_geruchsmeldung",
+          "umwelt_newsletter"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "meldung-abgeben",
+      "purpose": "Bürger melden Lärm oder Geruch aus dem Industriegebiet barrierefrei in drei Schritten: Was (Art, Zeitpunkt mit Sekunden, Stärke 1 bis 5 als Optionsfelder nebeneinander, Lärmquelle nur bei Lärm, Geruchsart nur bei Geruch, Beschreibung), Wo (Ort auf der Karte), Wer (Name und E-Mail freiwillig, Wunsch nach dem Umwelt-Newsletter). Fehlermeldungen sind verständlich, alles ist per Tastatur und Screenreader bedienbar und im dunklen Modus gut lesbar.",
+      "designed": true,
+      "publish": true,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "laerm_und_geruchsmeldung",
+          "fields": {
+            "art": "user",
+            "zeitpunkt": "user",
+            "staerke": "user",
+            "laermquelle": "user",
+            "geruchsart": "user",
+            "beschreibung": "user",
+            "ort": "user",
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "newsletter_wunsch": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "laermquelle",
+              "when": "art",
+              "values": [
+                "laerm"
+              ],
+              "op": "in",
+              "unheld": ""
+            },
+            {
+              "field": "geruchsart",
+              "when": "art",
+              "values": [
+                "geruch"
+              ],
+              "op": "in",
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "laerm_und_geruchsmeldung",
+        "fields": [
+          {
+            "key": "art",
+            "required": true
+          },
+          {
+            "key": "zeitpunkt",
+            "required": true
+          },
+          {
+            "key": "staerke",
+            "required": true
+          },
+          {
+            "key": "laermquelle",
+            "required": false,
+            "when": {
+              "field": "art",
+              "values": [
+                "laerm"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "geruchsart",
+            "required": false,
+            "when": {
+              "field": "art",
+              "values": [
+                "geruch"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "beschreibung",
+            "required": false
+          },
+          {
+            "key": "ort",
+            "required": true
+          },
+          {
+            "key": "vorname",
+            "required": false
+          },
+          {
+            "key": "nachname",
+            "required": false
+          },
+          {
+            "key": "email",
+            "required": false
+          },
+          {
+            "key": "newsletter_wunsch",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `meldung-abgeben`\nBürger melden Lärm oder Geruch aus dem Industriegebiet barrierefrei in drei Schritten: Was (Art, Zeitpunkt mit Sekunden, Stärke 1 bis 5 als Optionsfelder nebeneinander, Lärmquelle nur bei Lärm, Geruchsart nur bei Geruch, Beschreibung), Wo (Ort auf der Karte), Wer (Name und E-Mail freiwillig, Wunsch nach dem Umwelt-Newsletter). Fehlermeldungen sind verständlich, alles ist per Tastatur und Screenreader bedienbar und im dunklen Modus gut lesbar.\n\n## Creates (declare exactly these in the surface)\n- `laerm_und_geruchsmeldung`: visitor fields `art`, `zeitpunkt`, `staerke`, `laermquelle`, `geruchsart`, `beschreibung`, `ort`, `vorname`, `nachname`, `email`, `newsletter_wunsch`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    },
+    {
+      "slug": "karte-meldungen",
+      "purpose": "Öffentliche Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen, E-Mail oder Beschreibung. Gut lesbar auch im dunklen Modus.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "laerm_und_geruchsmeldung",
+          "columns": [
+            "art",
+            "zeitpunkt",
+            "staerke",
+            "ort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "zeitpunkt",
+                "op": "gte",
+                "value": {
+                  "rel": "today",
+                  "days": -30
+                }
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `karte-meldungen`\nÖffentliche Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen, E-Mail oder Beschreibung. Gut lesbar auch im dunklen Modus.\n\n## Your hook — import it, never rebuild what it owns\n`import { useKarteMeldungenPage } from '@/lib/journey/pages/KarteMeldungen';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useKarteMeldungenPage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- shows `laerm_und_geruchsmeldung` (`page.lists.laerm_und_geruchsmeldung.records`, columns `art`, `zeitpunkt`, `staerke`, `ort`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "newsletter-anmeldung-uebernehmen",
+      "purpose": "Läuft beim Anlegen einer Meldung. Nur wenn der Newsletter-Wunsch gesetzt und eine E-Mail-Adresse angegeben ist und diese Adresse noch nicht in der Newsletter-Liste steht, wird dort eine Anmeldung angelegt. Die angekreuzte Option gilt als Einwilligung. Die Meldung selbst wird nicht verändert."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Newsletter-Liste einsehen und exportieren",
+      "feature": "csv_json_export"
+    },
+    {
+      "wish": "Meldungen suchen, filtern und für den Abgleich mit den Messstationen exportieren",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Dunkler Modus der Plattform",
+      "feature": "language_switch"
+    }
+  ],
+  "ownership": {
+    "umwelt_newsletter": {
+      "vorname": "tool:newsletter-anmeldung-uebernehmen",
+      "nachname": "tool:newsletter-anmeldung-uebernehmen",
+      "email": "tool:newsletter-anmeldung-uebernehmen",
+      "einwilligung": "tool:newsletter-anmeldung-uebernehmen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Karte aller Meldungen der letzten 30 Tage auf großem Bildschirm im Amt",
+      "Neueste Meldungen mit Art, Zeitpunkt und Stärke",
+      "Anzahl der Meldungen je Art"
+    ],
+    "hints": [
+      "Meldungen ohne Lärmquelle bei Lärm oder ohne Geruchsart bei Geruch auffällig machen",
+      "Die Karte liest die Meldungen direkt und aktualisiert sich regelmäßig",
+      "Persönliche Angaben nur intern zeigen"
+    ],
+    "views": [
+      {
+        "route": "karte-grossbildschirm",
+        "label": {
+          "de": "Karte Großbildschirm",
+          "en": "Map big screen"
+        },
+        "purpose": "Alle Meldungen der letzten 30 Tage als Karte auf dem großen Bildschirm im Amt zeigen, ohne Namen und Kontaktdaten.",
+        "bare": true,
+        "live_seconds": 60,
+        "reads": [
+          {
+            "entity": "laerm_und_geruchsmeldung",
+            "columns": [
+              "art",
+              "zeitpunkt",
+              "staerke",
+              "ort"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": [
+                {
+                  "field": "zeitpunkt",
+                  "op": "gte",
+                  "value": {
+                    "rel": "today",
+                    "days": -30
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "contract": [
+          "Zeigt jede Meldung der letzten 30 Tage als Punkt auf der Karte, farblich nach Art (Lärm oder Geruch) und mit der Stärke von 1 bis 5.",
+          "Zeigt je Meldung Art, Zeitpunkt mit Sekunden und Stärke, niemals Name, E-Mail oder Beschreibung.",
+          "Lädt die Meldungen alle 60 Sekunden neu, damit neue Meldungen ohne Zutun erscheinen.",
+          "Gibt es in den letzten 30 Tagen keine Meldung, zeigt die Karte den Hinweis „Keine Meldungen in den letzten 30 Tagen“.",
+          "Die Schrift ist groß und kontrastreich und auch im dunklen Modus gut lesbar."
+        ],
+        "shows_marked": "",
+        "edits": [],
+        "compose": []
+      }
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}
