@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "meldung-abgeben",
+      "component": "designed/MeldungAbgeben",
+      "title": "Lärm oder Geruch melden",
+      "endpoints": [
+        {
+          "entity": "laerm_und_geruchsmeldung",
+          "op": "create",
+          "fields": [
+            "art",
+            "zeitpunkt",
+            "staerke",
+            "laermquelle",
+            "geruchsart",
+            "beschreibung",
+            "ort",
+            "vorname",
+            "nachname",
+            "email",
+            "newsletter_wunsch"
+          ],
+          "typed": [
+            "zeitpunkt",
+            "staerke",
+            "laermquelle",
+            "geruchsart",
+            "beschreibung",
+            "ort",
+            "vorname",
+            "nachname",
+            "email",
+            "newsletter_wunsch"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "karte-meldungen",
+      "component": "designed/KarteMeldungen",
+      "title": "Karte der Meldungen der letzten 30 Tage",
+      "endpoints": [
+        {
+          "entity": "laerm_und_geruchsmeldung",
+          "op": "list",
+          "fields": [
+            "art",
+            "zeitpunkt",
+            "staerke",
+            "ort"
+          ],
+          "scope": "r.v_zeitpunkt >= now() - days(30)",
+          "scope_description": "Zeitpunkt der Wahrnehmung (mit Sekunden) ab heute - 30 Tage"
+        }
+      ]
+    }
+  ]
+}
